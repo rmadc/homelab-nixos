@@ -2,7 +2,7 @@
 // file serves every speaker; the environment tells it where they are:
 //   NEXUS_LOGS_DIR  the logs folder of the client
 //   LOG_HOST        the machine name, the host label
-//   LOKI_URL        where Loki takes pushes, for example http://192.168.1.37:3100/loki/api/v1/push
+//   LOKI_URL        where Loki takes pushes, for example https://loki.clusterfuck.ra.mad/loki/api/v1/push
 // The names and the UTC line stamp are described in the Logs section of
 // docs/operations.md in the nexus-audio repository.
 
