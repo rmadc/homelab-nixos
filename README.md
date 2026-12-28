@@ -5,9 +5,6 @@ below use `octopi` as an example and are run on that Pi unless otherwise stated.
 Its flake entry selects `hosts/octopi/configuration.nix`, which imports the
 hardware modules and enables Docker and Compose.
 
-Several machines and running stacks read files straight from their checkout of
-this tree, so a pull or an edit there can change something that is running.
-
 ## Layout and shared settings
 
 | Path | Contents |
@@ -15,7 +12,6 @@ this tree, so a pull or an edit there can change something that is running.
 | `flake.nix` | One `nixosConfigurations` entry per host |
 | `modules/common.nix` | Settings shared by all hosts |
 | `hosts/<name>/` | Host configuration, including its hardware configuration |
-| `containers/` | Older Compose projects, applied separately. New ones go to [homelab-compose](https://github.com/rmadc/homelab-compose) |
 
 Each host's `configuration.nix` imports `../../modules/common.nix`. It sets the
 time zone, enables NetworkManager, SSH and flakes, and installs Git.
@@ -130,10 +126,9 @@ alone.
 
 ## Containers
 
-NixOS enables Docker; OctoPrint and some scheduled jobs are managed separately
-with Docker Compose. `deploy.sh` pulls and applies NixOS configuration only:
-it does **not** build or apply either Compose project. Existing containers start
-after boot via Docker's `unless-stopped` policy.
+NixOS enables Docker. No Compose project lives here: they are in
+[homelab-compose](https://github.com/rmadc/homelab-compose).
+
+## More
 
 - [Octopi operations, migration and recovery](docs/octopi-operations.md)
-- [OctoPrint stack](https://github.com/rmadc/homelab-compose/tree/main/octopi/octoprint)

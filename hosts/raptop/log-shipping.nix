@@ -17,8 +17,10 @@
   };
 
   # Every .alloy file in /etc/alloy is loaded.
-  environment.etc."alloy/nexus-files.alloy".source = ../../containers/observability/alloy/nexus-files.alloy;
-  environment.etc."alloy/journal-raptop.alloy".source = ../../containers/observability/alloy/journal-raptop.alloy;
+  # nexus-files.alloy comes with the speaker deploy from the nexus-audio
+  # repository, so this is a link into the client folder.
+  environment.etc."alloy/nexus-files.alloy".source = "/home/ra/nexus-client/nexus-files.alloy";
+  environment.etc."alloy/journal-raptop.alloy".source = ./journal-raptop.alloy;
 
   systemd.services.alloy = {
     environment = {
