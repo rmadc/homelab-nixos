@@ -15,7 +15,6 @@ reports are kept under **Build Artifacts** as `trivy/*.json`.
 | `agent/Dockerfile` | Build tools available on the agent (ShellCheck, Ruff, pytest, yamllint, Alloy, Trivy, and the tools of the other repositories) |
 | `Jenkinsfile` | The checks that run |
 | `.env.example` | Template for the untracked `.env` file |
-| [`ruff.toml`](../../ruff.toml) | Python lint rules, in the repository root |
 | [`CONCEPTS.md`](CONCEPTS.md) | Reminder of the Jenkins concepts practised here |
 
 Run the commands below from this directory.
@@ -116,29 +115,6 @@ are not set up by hand. The agent image holds the tools they need. The
 pwsh jobs.ps1
 pwsh jobs.ps1 -Apply
 ```
-
-## Test before pushing
-
-The dev container in [`.devcontainer/`](../../.devcontainer/) provides Git,
-ShellCheck, Ruff and pytest. It needs Docker Desktop and the VS Code **Dev
-Containers** extension. Open the repository in VS Code and run **Dev Containers:
-Reopen in Container**. After changing its files, run **Dev Containers: Rebuild
-Container**.
-
-In the container's terminal, from the repository root:
-
-```sh
-git ls-files -z -- '*.sh' | xargs -0 shellcheck
-ruff check .
-```
-
-New shell scripts are checked only once Git tracks them.
-
-The agent has its own Python version and its own tool installation, so Jenkins remains the
-check that decides whether a pull request can be merged.
-
-The whole repository folder is visible inside the dev container, including
-untracked files such as `.env`.
 
 ## Make a change
 
