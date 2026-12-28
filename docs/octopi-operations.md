@@ -51,22 +51,24 @@ commands may recreate containers: do not do that during a print. Never use
 
 ## Names and the floating address
 
-`modules/ra-mad-dns.nix` runs dnsmasq (the `ra.mad` records) and keepalived on
-octopi as the backup half of a pair with naked. naked holds the floating address
-`192.168.1.10` while its dnsmasq answers; if that stops, octopi takes the address
-within a few seconds. The plan and the reasons are in the Nexus Audio repository,
-`docs/delivery-plan.md`; naked's side is in `homelab-ansible`.
+`modules/ra-mad-dns.nix` runs on octopi: BIND as the secondary for `ra.mad`,
+dnsmasq for DHCP only, and keepalived as the backup half of a pair with naked.
+naked holds the floating address `192.168.1.10` while its resolver answers; if
+that stops, octopi takes the address within a few seconds. naked's side is in
+`homelab-ansible`.
 
-- The records are `modules/ra.mad.hosts`, a copy of the file in `homelab-ansible`.
-  Keep them identical: `pwsh scripts/check-dns-records.ps1`. A name missing on one
-  server is a final "does not exist" answer, so edit both and apply both before
-  anything starts using a new name.
+- The records live only in `homelab-ansible`. BIND copies the zones from naked
+  and keeps them in `/var/lib/bind`; it goes on answering from that copy for
+  four weeks without naked.
+- The copy is signed with `/var/lib/bind/ra-mad-zone-transfer-key.conf`, which is
+  not in git: copy it from naked (`homelab-ansible`, README) before the first
+  switch, and after naked is rebuilt. Without it `bind.service` does not start.
 - Port 53 (TCP and UDP) and the VRRP protocol (112) are open in the firewall.
 - octopi's own lookups still use the operator's resolvers (the NetworkManager
   profile); they do not depend on the floating address.
-- Check after a switch: `systemctl status dnsmasq keepalived`, then
+- Check after a switch: `systemctl status bind dnsmasq keepalived`, then
   `dig @192.168.1.81 naked.ra.mad`. The address `192.168.1.10` appears on
-  `end0` only while naked is down or its dnsmasq is not answering.
+  `end0` only while naked is down or its resolver is not answering.
 
 ## OctoPrint
 
