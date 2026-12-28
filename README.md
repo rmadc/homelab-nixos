@@ -35,9 +35,9 @@ headroom during memory peaks but adds no physical memory. Check it with
 ## Making changes
 
 `main` is protected: make changes on a branch and merge them through a pull
-request. Jenkins must report a passing check first. See the
-[Jenkins lab](containers/jenkins/README.md), including what the check does not
-cover.
+request. Jenkins must report a passing check first. The checks are in the
+[Jenkinsfile](Jenkinsfile); Jenkins itself is described in
+[homelab-k8s](https://github.com/rmadc/homelab-k8s/tree/main/apps/jenkins).
 
 ## First checkout
 
