@@ -71,5 +71,5 @@ New-NetFirewallRule -DisplayName 'Nexus gateway' -Direction Inbound -Action Allo
   the LAN can still open `http://192.168.1.81:32127` directly. Closing those
   would need a NixOS firewall change on octopi.
 - One factor (a password) only. Authelia also supports TOTP.
-- Grafana, Jenkins, OctoPrint and Portainer keep their own logins behind this
+- Grafana, Jenkins, OctoPrint keep their own logins behind this
   one.
