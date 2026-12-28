@@ -1,6 +1,6 @@
 # Building the NixOS systems
 
-Status: designed, not built. It needs Jenkins in the cluster first.
+Status: designed, not built.
 
 ## The aim
 
@@ -25,8 +25,8 @@ machine. Pull requests are built as a check.
 
 ## Who does what
 
-The steps live in a `Jenkinsfile` in this repository. Jenkins notices a merge by
-checking GitHub every few minutes, as GitHub cannot reach the LAN, and starts an
+The steps live in a `Jenkinsfile` in this repository. GitHub tells Jenkins of a
+merge through a webhook, over a Cloudflare tunnel, and Jenkins starts an
 agent pod that runs Nix and is removed afterwards. Argo CD keeps Jenkins and
 Attic installed and takes no part in the builds. Nothing is switched without a
 run started by hand in Semaphore.
