@@ -54,9 +54,10 @@ Arm builder, third k3s server and backup server. Watch these:
 - Semaphore runs in a container on octopi, so run the switch as its own service
   there: a restart of Docker must not kill it halfway.
 
-## Open
+## Limits
 
 - Attic describes itself as an early prototype. Losing the cache only means
   building again.
-- How machines trust the cache (its signing key) is not designed yet.
 - If the cluster is down, nothing new can be built or downloaded from the cache.
+
+What is still to do is in the private homelab repository, `docs/roadmap.md`.
