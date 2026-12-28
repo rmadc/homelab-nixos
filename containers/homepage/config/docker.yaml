@@ -1,3 +1,0 @@
-# Homepage reads container state through the Docker socket on this PC.
-local:
-  socket: /var/run/docker.sock
