@@ -40,7 +40,7 @@ request. Jenkins must report a passing check first. The checks are in the
 On a host where `/etc/nixos` does **not** already exist, clone the repository:
 
 ```sh
-sudo git clone https://github.com/rmadc/nixos-config.git /etc/nixos
+sudo git clone https://github.com/rmadc/homelab-nixos.git /etc/nixos
 ```
 
 A normal NixOS installation already has an `/etc/nixos` directory. Inspect and
@@ -64,7 +64,7 @@ Move the old directory aside and clone the repository:
 
 ```sh
 sudo mv /etc/nixos /etc/nixos.pre-flake
-sudo git clone https://github.com/rmadc/nixos-config.git /etc/nixos
+sudo git clone https://github.com/rmadc/homelab-nixos.git /etc/nixos
 ```
 
 Build and preview without activating. Run the build outside the checkout: it
