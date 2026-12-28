@@ -29,7 +29,6 @@ verify that path and the backup image location before relying on either.
 | Legacy container | none since 2026-12-28 | Stopped on 2026-12-13, no longer declared; its rootfs is kept at `/var/lib/machines/octopi-buster`. |
 | OctoPrint | `octopi/octoprint/compose.yaml` in [homelab-compose](https://github.com/rmadc/homelab-compose) | Official `octoprint/octoprint:1.11.8`, HTTP port 80, `octoprint-data` volume. |
 | Telegram jobs | `compose.yaml` in a private repository | Three separately built services. |
-| DockGraph | `containers/dockgraph/compose.yaml` | `dockgraph/dockgraph:0.5.0`, read-only topology viewer, LAN port 7800, no password (home-lab choice), no volume. Needs the NixOS firewall rule. |
 
 Docker is enabled at boot. The
 containers use `restart: unless-stopped`; Docker restarts existing containers,
@@ -77,8 +76,7 @@ OctoPrint 2.x lab image were not the deployed service. A successful Cura print a
 power-off/power-on reconnect were observed. On 2026-11-24 the Pi rebooted with
 the printer off: the legacy container and the OctoPrint and three Telegram containers
 started, OctoPrint responded on HTTP, and the printer connected after it was
-powered on. Portainer and DockGraph were added after that reboot; their startup
-after a reboot has not been verified. Webcam setup is deferred.
+powered on.
 
 The original legacy-container settings and profiles were copied into
 `octoprint-data` at `/octoprint/octoprint`; uploads, generated web assets and

@@ -121,9 +121,8 @@
 
   networking.hostName = "octopi";
 
-  # 7800: DockGraph web UI (containers/dockgraph/compose.yaml).
   # NEXUS HOME dashboard and native audio clock.
-  networking.firewall.allowedTCPPorts = [ 80 443 7800 32127 ];
+  networking.firewall.allowedTCPPorts = [ 80 443 32127 ];
   networking.firewall.allowedUDPPorts = [ 48790 ];
 
 

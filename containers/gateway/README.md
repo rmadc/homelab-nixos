@@ -10,7 +10,6 @@ Authelia asks for a login first. Open `https://<name>.192-168-1-37.nip.io`:
 | `grafana` | Grafana, on INTELi7 |
 | `prometheus` | Prometheus, on INTELi7 |
 | `nexus` | HOME, on octopi (`:32127`) |
-| `dockgraph` | Dockgraph, on octopi (`:7800`) |
 | `octopi` | The web page on octopi `:80` |
 
 `nip.io` is a public DNS service that turns `anything.192-168-1-37.nip.io` into

@@ -137,4 +137,3 @@ after boot via Docker's `unless-stopped` policy.
 
 - [Octopi operations, migration and recovery](docs/octopi-operations.md)
 - [OctoPrint stack](https://github.com/rmadc/homelab-compose/tree/main/octopi/octoprint)
-- [DockGraph topology viewer](containers/dockgraph/README.md)

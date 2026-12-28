@@ -40,14 +40,6 @@ nexus.{$DOMAIN} {
 	reverse_proxy 192.168.1.81:32127
 }
 
-dockgraph.{$DOMAIN} {
-	import login
-	reverse_proxy 192.168.1.81:7800 {
-		# Dockgraph refuses any other Host header.
-		header_up Host 192.168.1.81:7800
-	}
-}
-
 octopi.{$DOMAIN} {
 	import login
 	reverse_proxy 192.168.1.81:80
