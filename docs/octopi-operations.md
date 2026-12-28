@@ -29,7 +29,6 @@ verify that path and the backup image location before relying on either.
 | Legacy container | none since 2026-12-28 | Stopped on 2026-12-13, no longer declared; its rootfs is kept at `/var/lib/machines/octopi-buster`. |
 | OctoPrint | `octopi/octoprint/compose.yaml` in [homelab-compose](https://github.com/rmadc/homelab-compose) | Official `octoprint/octoprint:1.11.8`, HTTP port 80, `octoprint-data` volume. |
 | Telegram jobs | `compose.yaml` in a private repository | Three separately built services. |
-| Portainer | `containers/portainer/compose.yaml` | `portainer/portainer-ce:lts`, HTTPS UI on port 9443 (LAN), `portainer-data` volume. Needs the NixOS firewall rule. Deployed and running; the admin user was created in the UI on 2026-11-24. |
 | DockGraph | `containers/dockgraph/compose.yaml` | `dockgraph/dockgraph:0.5.0`, read-only topology viewer, LAN port 7800, no password (home-lab choice), no volume. Needs the NixOS firewall rule. |
 
 Docker is enabled at boot. The
@@ -220,8 +219,6 @@ off-device backups of:
   `/var/lib/machines/octopi-buster` and any changes made after extraction.
 - `octoprint-data` and all required `TG-*` named volumes, including historical
   result data and Telethon session files. Container images are not backups.
-- `portainer-data`, if the Portainer configuration and admin account should be
-  restored rather than set up again.
 - `/var/lib/telegram-jobs/secrets/`, SSH private keys and other credentials;
   store them securely outside Git. Session files are credentials too.
 

@@ -121,10 +121,9 @@
 
   networking.hostName = "octopi";
 
-  # 9443: Portainer web UI (containers/portainer/compose.yaml).
   # 7800: DockGraph web UI (containers/dockgraph/compose.yaml).
   # NEXUS HOME dashboard and native audio clock.
-  networking.firewall.allowedTCPPorts = [ 80 443 9443 7800 32127 ];
+  networking.firewall.allowedTCPPorts = [ 80 443 7800 32127 ];
   networking.firewall.allowedUDPPorts = [ 48790 ];
 
 
