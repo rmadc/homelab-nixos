@@ -1,4 +1,0 @@
-.env
-secrets/*
-!secrets/users_database.example.yml
-.admin-password
