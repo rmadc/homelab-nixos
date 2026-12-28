@@ -1,5 +1,5 @@
 {
-  description = "NixOS configurations for octopi, tapepi, pitufa and raptop";
+  description = "NixOS configurations for octopi, tapepi and raptop";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
 
@@ -16,13 +16,6 @@
       system = "aarch64-linux";
       modules = [
         ./hosts/tapepi/configuration.nix
-        { system.configurationRevision = self.rev or self.dirtyRev or null; }
-      ];
-    };
-    nixosConfigurations.pitufa = nixpkgs.lib.nixosSystem {
-      system = "aarch64-linux";
-      modules = [
-        ./hosts/pitufa/configuration.nix
         { system.configurationRevision = self.rev or self.dirtyRev or null; }
       ];
     };
