@@ -1,8 +1,11 @@
-# Sends raptop's Nexus logs to Loki on INTELi7 (containers/observability).
+# Sends raptop's Nexus logs to Loki in the cluster.
 # Alloy reads the adapter's journal and the renderer files, and keeps what Loki
-# has not taken on disk until INTELi7 is back.
+# has not taken on disk until Loki answers.
 { lib, ... }:
 {
+  # Loki's certificate is signed by the lab's own root.
+  security.pki.certificateFiles = [ ../../modules/ra-root-ca.crt ];
+
   services.alloy = {
     enable = true;
     extraFlags = [
@@ -19,7 +22,7 @@
 
   systemd.services.alloy = {
     environment = {
-      LOKI_URL = "http://192.168.1.37:3100/loki/api/v1/push";
+      LOKI_URL = "https://loki.clusterfuck.ra.mad/loki/api/v1/push";
       LOG_HOST = "RAPTOP";
       NEXUS_LOGS_DIR = "/home/ra/nexus-client/logs";
     };
