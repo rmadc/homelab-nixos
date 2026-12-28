@@ -324,13 +324,6 @@
           siteMonitor: http://host.docker.internal:12345/-/ready
 
 - Build and tools:
-      - Jenkins:
-          icon: jenkins
-          href: http://localhost:8080/
-          description: Checks every pull request
-          siteMonitor: http://host.docker.internal:8080/login
-          server: local
-          container: jenkins-lab-jenkins-1
       - Docker (this PC):
           icon: docker
           description: Containers running here
