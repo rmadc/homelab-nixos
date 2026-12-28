@@ -3,7 +3,7 @@
 This repository can hold configurations for multiple NixOS hosts. The commands
 below use `octopi` as an example and are run on that Pi unless otherwise stated.
 Its flake entry selects `hosts/octopi/configuration.nix`, which imports the
-hardware and legacy container modules and enables Docker and Compose.
+hardware modules and enables Docker and Compose.
 
 Several machines and running stacks read files straight from their checkout of
 this tree, so a pull or an edit there can change something that is running.
@@ -130,7 +130,6 @@ alone.
 
 ## Containers
 
-The legacy installation runs as the `octopi-buster` systemd-nspawn service.
 NixOS enables Docker; OctoPrint and some scheduled jobs are managed separately
 with Docker Compose. `deploy.sh` pulls and applies NixOS configuration only:
 it does **not** build or apply either Compose project. Existing containers start
@@ -138,5 +137,4 @@ after boot via Docker's `unless-stopped` policy.
 
 - [Octopi operations, migration and recovery](docs/octopi-operations.md)
 - [OctoPrint stack](https://github.com/rmadc/homelab-compose/tree/main/octopi/octoprint)
-- [Portainer web UI for Docker](containers/portainer/README.md)
 - [DockGraph topology viewer](containers/dockgraph/README.md)

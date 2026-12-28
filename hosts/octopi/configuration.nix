@@ -8,7 +8,6 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
-      ./buster-container.nix
       ./dockhand-agent.nix
       ../../modules/common.nix
       ../../modules/nixos-metrics.nix
@@ -122,10 +121,9 @@
 
   networking.hostName = "octopi";
 
-  # 9443: Portainer web UI (containers/portainer/compose.yaml).
   # 7800: DockGraph web UI (containers/dockgraph/compose.yaml).
   # NEXUS HOME dashboard and native audio clock.
-  networking.firewall.allowedTCPPorts = [ 80 443 2222 9443 7800 32127 ];
+  networking.firewall.allowedTCPPorts = [ 80 443 7800 32127 ];
   networking.firewall.allowedUDPPorts = [ 48790 ];
 
 

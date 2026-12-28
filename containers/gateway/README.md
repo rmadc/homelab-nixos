@@ -11,7 +11,6 @@ Authelia asks for a login first. Open `https://<name>.192-168-1-37.nip.io`:
 | `prometheus` | Prometheus, on INTELi7 |
 | `jenkins` | Jenkins, on INTELi7 |
 | `nexus` | HOME, on octopi (`:32127`) |
-| `portainer` | Portainer, on octopi (`:9443`) |
 | `dockgraph` | Dockgraph, on octopi (`:7800`) |
 | `octopi` | The web page on octopi `:80` |
 
@@ -72,5 +71,5 @@ New-NetFirewallRule -DisplayName 'Nexus gateway' -Direction Inbound -Action Allo
   the LAN can still open `http://192.168.1.81:32127` directly. Closing those
   would need a NixOS firewall change on octopi.
 - One factor (a password) only. Authelia also supports TOTP.
-- Grafana, Jenkins, OctoPrint and Portainer keep their own logins behind this
+- Grafana, Jenkins, OctoPrint keep their own logins behind this
   one.

@@ -45,16 +45,6 @@ nexus.{$DOMAIN} {
 	reverse_proxy 192.168.1.81:32127
 }
 
-portainer.{$DOMAIN} {
-	import login
-	reverse_proxy https://192.168.1.81:9443 {
-		transport http {
-			# Portainer uses a self-signed certificate.
-			tls_insecure_skip_verify
-		}
-	}
-}
-
 dockgraph.{$DOMAIN} {
 	import login
 	reverse_proxy 192.168.1.81:7800 {

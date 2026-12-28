@@ -331,11 +331,6 @@
           siteMonitor: http://host.docker.internal:8080/login
           server: local
           container: jenkins-lab-jenkins-1
-      - Portainer:
-          icon: portainer
-          href: https://192.168.1.81:9443/
-          description: Docker on octopi
-          ping: 192.168.1.81
       - Docker (this PC):
           icon: docker
           description: Containers running here

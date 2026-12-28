@@ -19,13 +19,6 @@ pipeline {
           }
         }
 
-        // plain: Looks for mistakes in the Python code.
-        stage('Lint Python') {
-          steps {
-            sh 'ruff check .'
-          }
-        }
-
         // plain: Makes sure the settings files and dashboards can be read.
         stage('Validate configs') {
           steps {

@@ -12,8 +12,7 @@ verify that path and the backup image location before relying on either.
 - Raspberry Pi 4 Model B rev 1.1, 2 GB RAM, hostname `octopi`, static Ethernet
   address `192.168.1.81`. The Windows SSH alias `octoprint` connects as `ra`.
 - The NixOS flake checkout is `/etc/nixos`. The `octopi` flake entry imports
-  `hosts/octopi/configuration.nix`, its hardware module, and
-  `hosts/octopi/buster-container.nix`. Docker and Compose are enabled there.
+  `hosts/octopi/configuration.nix` and its hardware module. Docker and Compose are enabled there.
 - On the Pi, `sudo /etc/nixos/scripts/deploy.sh` checks for a clean checkout,
   fast-forward pulls, and switches NixOS using the short hostname. It does not
   build images or run Compose. See the root README for checkout and revision
@@ -27,19 +26,18 @@ verify that path and the backup image location before relying on either.
 
 | Component | Definition | Startup and operational state |
 | --- | --- | --- |
-| Legacy container | `hosts/octopi/buster-container.nix` | Stopped and masked on 2026-12-13; retained rootfs at `/var/lib/machines/octopi-buster`. |
+| Legacy container | none since 2026-12-28 | Stopped on 2026-12-13, no longer declared; its rootfs is kept at `/var/lib/machines/octopi-buster`. |
 | OctoPrint | `octopi/octoprint/compose.yaml` in [homelab-compose](https://github.com/rmadc/homelab-compose) | Official `octoprint/octoprint:1.11.8`, HTTP port 80, `octoprint-data` volume. |
 | Telegram jobs | `compose.yaml` in a private repository | Three separately built services. |
-| Portainer | `containers/portainer/compose.yaml` | `portainer/portainer-ce:lts`, HTTPS UI on port 9443 (LAN), `portainer-data` volume. Needs the NixOS firewall rule. Deployed and running; the admin user was created in the UI on 2026-11-24. |
 | DockGraph | `containers/dockgraph/compose.yaml` | `dockgraph/dockgraph:0.5.0`, read-only topology viewer, LAN port 7800, no password (home-lab choice), no volume. Needs the NixOS firewall rule. |
 
-Docker is enabled at boot; the legacy container's systemd unit is masked. The six Docker
+Docker is enabled at boot. The
 containers use `restart: unless-stopped`; Docker restarts existing containers,
 but does not automatically create them from Git on a fresh host. A manually
 stopped container can remain stopped. NixOS deploys do not apply Compose edits.
 
 ```sh
-systemctl status octopi-buster docker
+systemctl status docker
 docker ps -a
 docker volume ls
 docker compose -p octoprint ps
@@ -221,8 +219,6 @@ off-device backups of:
   `/var/lib/machines/octopi-buster` and any changes made after extraction.
 - `octoprint-data` and all required `TG-*` named volumes, including historical
   result data and Telethon session files. Container images are not backups.
-- `portainer-data`, if the Portainer configuration and admin account should be
-  restored rather than set up again.
 - `/var/lib/telegram-jobs/secrets/`, SSH private keys and other credentials;
   store them securely outside Git. Session files are credentials too.
 
