@@ -71,7 +71,12 @@ in
   # This machine's own lookups do not go through its resolver.
   networking.resolvconf.useLocalResolver = false;
 
-  systemd.tmpfiles.rules = [ "d ${zoneDir} 0750 named named -" ];
+  # The key is copied in by hand, before the group may exist on a new machine, so
+  # its owner and mode are set here.
+  systemd.tmpfiles.rules = [
+    "d ${zoneDir} 0750 named named -"
+    "z ${zoneDir}/${transferKey}.conf 0640 root named -"
+  ];
   systemd.services.bind.preStart = lib.mkAfter ''
     ${config.services.bind.package}/bin/named-checkconf ${config.services.bind.configFile}
   '';
