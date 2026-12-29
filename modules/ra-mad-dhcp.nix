@@ -1,11 +1,7 @@
 # DHCP for the house. Kea on octopi is the standby of a pair whose primary is on
 # naked (homelab-ansible, role dhcp). Keep the settings here and there the same.
-{ lib, pkgs, ... }:
+{ pkgs, ... }:
 let
-  # Turn on together with Kea on naked. Until then octopi hands out its own small
-  # range on its own, beside naked's dnsmasq.
-  pair = false;
-
   primary = "192.168.1.48";
   own = "192.168.1.81";
   interface = "end0";
@@ -48,18 +44,18 @@ let
       interfaces-config.interfaces = [ "${interface}/${own}" ];
       lease-database = { type = "memfile"; lfc-interval = 3600; };
       valid-lifetime = 86400;
-      # Only the pair may refuse an address: on its own, this server does not
-      # know what naked has handed out.
-      authoritative = pair;
+      # This is the network's DHCP server: tell a client asking for an address it
+      # should not have to start again.
+      authoritative = true;
       multi-threading.enable-multi-threading = true;
-      hooks-libraries = lib.optionals pair [
+      hooks-libraries = [
         { library = "libdhcp_lease_cmds.so"; }
         { library = "libdhcp_ha.so"; parameters.high-availability = [ highAvailability ]; }
       ];
       subnet4 = [{
         id = 1;
         subnet = "192.168.1.0/24";
-        pools = [{ pool = if pair then "192.168.1.120 - 192.168.1.199" else "192.168.1.160 - 192.168.1.199"; }];
+        pools = [{ pool = "192.168.1.120 - 192.168.1.199"; }];
         option-data = [
           { name = "routers"; data = "192.168.1.1"; }
           { name = "domain-name-servers"; data = "192.168.1.10"; }
@@ -103,7 +99,7 @@ in
 
   networking.firewall.allowedUDPPorts = [ 67 ];
   # The pair's channel, open to naked only.
-  networking.firewall.extraCommands = lib.optionalString pair ''
+  networking.firewall.extraCommands = ''
     iptables -A nixos-fw -p tcp -s ${primary} --dport 8000 -j nixos-fw-accept
   '';
 }
