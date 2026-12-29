@@ -3,13 +3,9 @@
 # when the resolver stops answering, so the other machine takes over.
 #
 # BIND here is the secondary: it copies the zones from the primary on naked, so
-# the records live in one place, homelab-ansible. dnsmasq only hands out
-# addresses (DHCP).
+# the records live in one place, homelab-ansible. DHCP is in ra-mad-dhcp.nix.
 { config, pkgs, lib, ... }:
 let
-  # DHCP from this machine, next to naked's. Turn on only together with
-  # switching off the router's default pool.
-  dhcp = true;
   domain = "ra.mad";
   vip = "192.168.1.10";
   own = "192.168.1.81";
@@ -81,30 +77,6 @@ in
     ${config.services.bind.package}/bin/named-checkconf ${config.services.bind.configFile}
   '';
 
-  services.dnsmasq = {
-    enable = true;
-    # Do not make this machine's own lookups go through dnsmasq.
-    resolveLocalQueries = false;
-    settings = {
-      # No DNS: BIND has port 53.
-      port = 0;
-      listen-address = [ "127.0.0.1" own vip ];
-      bind-interfaces = true;
-      domain = domain;
-    } // lib.optionalAttrs dhcp {
-      # Dynamic leases. naked has its own, separate range.
-      dhcp-range = "192.168.1.160,192.168.1.199,255.255.255.0,24h";
-      dhcp-option = [ "option:router,192.168.1.1" "option:dns-server,${vip}" ];
-      # MAC addresses stay out of this public repository. The file is copied
-      # here from the private homelab-ansible repository.
-      dhcp-hostsfile = "/var/lib/dnsmasq/reservations";
-      # Let naked answer first.
-      dhcp-reply-delay = 2;
-    };
-  };
-
-  boot.kernel.sysctl."net.ipv4.ip_nonlocal_bind" = 1;
-
   # keepalived runs the health check as this user and ignores the check if it
   # does not exist, which would let a machine with a dead resolver keep the
   # floating address.
@@ -134,7 +106,7 @@ in
 
   networking.firewall = {
     allowedTCPPorts = [ 53 ];
-    allowedUDPPorts = [ 53 ] ++ lib.optional dhcp 67;
+    allowedUDPPorts = [ 53 ];
     # VRRP (protocol 112) between the two machines.
     extraCommands = ''
       iptables -A nixos-fw -p 112 -j nixos-fw-accept

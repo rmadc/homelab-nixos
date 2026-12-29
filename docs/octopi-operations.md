@@ -52,7 +52,7 @@ commands may recreate containers: do not do that during a print. Never use
 ## Names and the floating address
 
 `modules/ra-mad-dns.nix` runs on octopi: BIND as the secondary for `ra.mad`,
-dnsmasq for DHCP only, and keepalived as the backup half of a pair with naked.
+Kea (`modules/ra-mad-dhcp.nix`) for DHCP, and keepalived as the backup half of a pair with naked.
 naked holds the floating address `192.168.1.10` while its resolver answers; if
 that stops, octopi takes the address within a few seconds. naked's side is in
 `homelab-ansible`.
@@ -63,10 +63,14 @@ that stops, octopi takes the address within a few seconds. naked's side is in
 - The copy is signed with `/var/lib/bind/ra-mad-zone-transfer-key.conf`, which is
   not in git: copy it from naked (`homelab-ansible`, README) before the first
   switch, and after naked is rebuilt. Without it `bind.service` does not start.
+- Kea needs two files that are not in git, in `/var/lib/ra-mad-dhcp`: the pair's
+  password and the reservations. Send them from naked with
+  `homelab-ansible/scripts/send-octopi-dhcp-files.ps1`, after naked is rebuilt
+  and after the reservations change. Without them Kea does not start.
 - Port 53 (TCP and UDP) and the VRRP protocol (112) are open in the firewall.
 - octopi's own lookups still use the operator's resolvers (the NetworkManager
   profile); they do not depend on the floating address.
-- Check after a switch: `systemctl status bind dnsmasq keepalived`, then
+- Check after a switch: `systemctl status bind kea-dhcp4-server keepalived`, then
   `dig @192.168.1.81 naked.ra.mad`. The address `192.168.1.10` appears on
   `end0` only while naked is down or its resolver is not answering.
 
