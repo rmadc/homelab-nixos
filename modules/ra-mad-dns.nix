@@ -16,8 +16,6 @@ let
   interface = "end0";
 
   primary = "192.168.1.48";
-  # Temporary: BIND on naked uses a side port while its dnsmasq still has 53.
-  primaryPort = 5300;
   # Signs zone transfers. The key is made on naked and copied here by hand,
   # readable by the group named; it never goes into this public repository.
   transferKey = "ra-mad-zone-transfer-key";
@@ -30,7 +28,7 @@ let
   secondaryZone = name: {
     master = false;
     file = "${zoneDir}/${name}.zone";
-    masters = [ "${primary} port ${toString primaryPort} key \"${transferKey}\"" ];
+    masters = [ "${primary} key \"${transferKey}\"" ];
     allowQuery = clients;
     extraConfig = "masterfile-format text;";
   };
