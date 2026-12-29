@@ -72,9 +72,11 @@ in
   networking.resolvconf.useLocalResolver = false;
 
   # The key is copied in by hand, before the group may exist on a new machine, so
-  # its owner and mode are set here.
+  # its owner and mode are set here. root owns the directory, because tmpfiles
+  # will not touch a root file inside another user's directory; named writes its
+  # zone copies through the group, and the sticky bit keeps it off the key.
   systemd.tmpfiles.rules = [
-    "d ${zoneDir} 0750 named named -"
+    "d ${zoneDir} 1770 root named -"
     "z ${zoneDir}/${transferKey}.conf 0640 root named -"
   ];
   systemd.services.bind.preStart = lib.mkAfter ''
