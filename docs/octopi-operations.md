@@ -210,6 +210,11 @@ octopi and stops by itself:
 vault-spare rehearse
 ```
 
+Last rehearsal: 2026-12-30, passed. The copy `vault-2026-12-30T105629Z.snap` opened
+with three unseal keys and served `vault.ra.mad` from octopi. Not tested: a real
+takeover with the cluster down, `dns-primary` on octopi, or restoring into the
+cluster's Vault.
+
 Once, for the key that reads the copies: homelab-ansible,
 `scripts/send-octopi-vault-key.ps1`.
 
