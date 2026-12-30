@@ -10,6 +10,7 @@
         ./hosts/octopi/configuration.nix
         ./modules/ra-mad-dns.nix
         ./modules/ra-mad-dhcp.nix
+        ./modules/ra-mad-vault-spare.nix
         { system.configurationRevision = self.rev or self.dirtyRev or null; }
       ];
     };
