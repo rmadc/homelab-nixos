@@ -138,7 +138,7 @@
 
   # Accept port 9100 only from the cluster nodes that hold pods.
   networking.firewall.extraCommands = ''
-    iptables -A nixos-fw -p tcp -s 192.168.1.48,192.168.1.52,192.168.1.61 --dport 9100 -j nixos-fw-accept
+    iptables -A nixos-fw -p tcp -s 192.168.1.48,192.168.1.52,192.168.1.61,192.168.1.62 --dport 9100 -j nixos-fw-accept
   '';
 
   # Static Ethernet address. Any wired interface gets 192.168.1.81/24.
