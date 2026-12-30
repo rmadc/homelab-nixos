@@ -24,8 +24,8 @@ time zone, enables NetworkManager, SSH and flakes, and installs Git.
   packages without repeating the shared ones.
 - A new host needs its directory, the shared import and a `flake.nix` entry.
 
-`raptop` also enables compressed swap in RAM (`zramSwap.enable`). It gives
-headroom during memory peaks but adds no physical memory. Check it with
+`raptop` and `octopi` also enable compressed swap in RAM (`zramSwap.enable`). It
+gives headroom during memory peaks but adds no physical memory. Check it with
 `swapon --show` or `zramctl`.
 
 ## Making changes
