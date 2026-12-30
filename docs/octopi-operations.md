@@ -172,6 +172,47 @@ and the default and active project networks. The stopped test containers and
 their old volumes and images had been removed. Inspect live state before
 assuming this remains current; build cache is separate from these objects.
 
+## When the cluster or naked is gone
+
+octopi can stand in for two things. Both commands are run as root, and need
+nothing that is not on this machine.
+
+**A name has to change and naked is dead.** octopi always answers for `ra.mad`, but
+normally only copies it from naked.
+
+```sh
+dns-primary on
+dns-primary set vault.ra.mad 192.168.1.81
+```
+
+The change survives a restart, the right to make more does not (`on` again). Put
+the same change in homelab-ansible. When naked is back: `dns-primary off`.
+
+**The Vault in the cluster is dead.** Every night at 03:00 octopi fetches the
+newest copies of Vault from Garage. This starts a Vault from the last one:
+
+```sh
+vault-spare start
+```
+
+It asks for three of the usual unseal keys and your Vault password, and prints how
+to point `vault.ra.mad` here. Log in with the method Username: Keycloak lives in
+the cluster too. What changed since the last copy is missing.
+
+To go back, take a copy of the spare (`vault operator raft snapshot save`, with a
+root token), restore it in the cluster (homelab-k8s, `apps/vault/README.md`), point
+the name back, and only then `vault-spare stop`: that erases it.
+
+**Rehearse it** now and then, with everything alive. It changes nothing outside
+octopi and stops by itself:
+
+```sh
+vault-spare rehearse
+```
+
+Once, for the key that reads the copies: homelab-ansible,
+`scripts/send-octopi-vault-key.ps1`.
+
 ## Known issue: the SD card stalls under write bursts
 
 **In proportion:** this happened once, while tools for a disk benchmark that was
