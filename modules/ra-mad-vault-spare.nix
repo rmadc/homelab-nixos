@@ -1,5 +1,6 @@
 # A spare for the Vault in the cluster (homelab-k8s, apps/vault). It is off. Every
-# night this machine fetches the newest copies of Vault from Garage, and
+# night this machine fetches the newest copies of Vault from Garage (and Vault's
+# image, if it lacks it), and
 # "vault-spare start" turns the last one into a working Vault, with nothing else
 # alive. docs/octopi-operations.md has the steps.
 { pkgs, ... }:
@@ -8,6 +9,10 @@ let
   own = "192.168.1.81";
   garage = "http://192.168.1.50:3900";
   bucket = "vault-snapshot-bucket";
+  # The version in the cluster, or newer: never older than the copy.
+  image = "hashicorp/vault:2.2.2";
+  # Downloading takes minutes here, and may not be possible when it is needed.
+  fetchImage = "docker image inspect ${image} > /dev/null 2>&1 || docker pull -q ${image}";
 
   settings = pkgs.writeText "vault-spare.hcl" ''
     ui            = true
@@ -76,6 +81,8 @@ let
         [ ! -e /var/lib/vault-spare/data ] || { echo "It holds data already. First: vault-spare stop" >&2; exit 1; }
         # Better now than after typing the keys.
         reload_gateway
+        # Before the service starts: the waits below are too short for a download.
+        ${fetchImage}
         echo "Starting from $(basename "$copy")"
         # The user "vault" inside the image.
         install -d -m 0700 -o 100 -g 1000 /var/lib/vault-spare/data
@@ -172,8 +179,7 @@ let
 in
 {
   virtualisation.oci-containers.containers.vault-spare = {
-    # The version in the cluster, or newer: never older than the copy.
-    image = "hashicorp/vault:2.2.2";
+    inherit image;
     autoStart = false;
     cmd = [ "server" ];
     volumes = [
@@ -198,7 +204,7 @@ in
     wants = [ "network-online.target" ];
     after = [ "network-online.target" ];
     startAt = "03:00";
-    path = with pkgs; [ coreutils findutils gnugrep rclone ];
+    path = with pkgs; [ coreutils docker findutils gnugrep rclone ];
     environment = {
       RCLONE_CONFIG = "";
       RCLONE_CONFIG_GARAGE_TYPE = "s3";
@@ -221,6 +227,8 @@ in
     # "copy", not "sync": an emptied bucket must not empty this folder. It fails
     # when the newest copy is over two days old, and then shows as a failed service.
     script = ''
+      # So it is already here on the day the spare is needed.
+      ${fetchImage}
       cd /var/lib/vault-spare/snapshots
       rclone copy --include 'vault-*.snap' garage:${bucket} .
       find . -name 'vault-*.snap' | sort | head -n -30 | xargs -r rm --
