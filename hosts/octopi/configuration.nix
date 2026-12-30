@@ -121,6 +121,9 @@
 
   networking.hostName = "octopi";
 
+  # Compressed swap in RAM, to absorb memory peaks.
+  zramSwap.enable = true;
+
   # NEXUS HOME dashboard and native audio clock.
   networking.firewall.allowedTCPPorts = [ 80 443 32127 ];
   networking.firewall.allowedUDPPorts = [ 48790 ];
