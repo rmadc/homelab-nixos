@@ -174,6 +174,11 @@ assuming this remains current; build cache is separate from these objects.
 
 ## Known issue: the SD card stalls under write bursts
 
+**In proportion:** this happened once, while tools for a disk benchmark that was
+never meant for an SD card were being unpacked. It was not normal load, nor a
+normal peak. It is a reason not to run benchmarks here, not a reason to keep
+ordinary light services off octopi (owner, 2026-12-30).
+
 On 2026-12-20 octopi hung after about 19 days of uptime. The console printed
 `task kworker/0:2 blocked for more than N seconds`, with N growing past 700.
 SSH accepted the connection but never sent its banner, the local resolver gave
