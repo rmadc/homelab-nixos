@@ -14,6 +14,10 @@
   boot.supportedFilesystems.zfs = lib.mkForce false;
   boot.blacklistedKernelModules = [ "bcm2835_v4l2" "uvcvideo" ];
 
+  # With power saving on, the radio can stall while still looking connected:
+  # tapepi stopped answering for hours and logged no disconnect.
+  networking.networkmanager.wifi.powersave = false;
+
   # Disable only the onboard Bluetooth node; Wi-Fi uses a separate device.
   hardware.deviceTree.overlays = [{
     name = "tapepi-disable-bluetooth";
