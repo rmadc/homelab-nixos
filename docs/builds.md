@@ -51,8 +51,6 @@ Arm builder, third k3s server and backup server. Watch these:
 
 - Add it to the Ansible inventory and to the job's machine list.
 - Give Semaphore's SSH key access.
-- Semaphore runs in a container on octopi, so run the switch as its own service
-  there: a restart of Docker must not kill it halfway.
 
 ## Limits
 
