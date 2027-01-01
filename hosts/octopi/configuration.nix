@@ -153,7 +153,9 @@
     ipv4 = {
       method = "manual";
       address1 = "192.168.1.81/24,192.168.1.1";
-      dns = "80.58.61.250;80.58.61.254;";
+      # The lab's name servers, so that this machine knows ra.mad: BIND on naked,
+      # then its own copy.
+      dns = "192.168.1.10;192.168.1.81;";
     };
     ipv6.method = "auto";
   };
