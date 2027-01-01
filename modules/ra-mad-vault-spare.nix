@@ -7,7 +7,7 @@
 let
   name = "vault.ra.mad";
   own = "192.168.1.81";
-  garage = "http://192.168.1.50:3900";
+  garage = "https://pitufa.ra.mad:3443";
   bucket = "vault-snapshot-bucket";
   # The version in the cluster, or newer: never older than the copy.
   image = "hashicorp/vault:2.2.2";
@@ -211,6 +211,8 @@ in
       RCLONE_CONFIG_GARAGE_PROVIDER = "Other";
       RCLONE_CONFIG_GARAGE_ENDPOINT = garage;
       RCLONE_CONFIG_GARAGE_REGION = "garage";
+      # Garage's certificate is from the home root.
+      RCLONE_CA_CERT = "${./ra-root-ca.crt}";
     };
     serviceConfig = {
       Type = "oneshot";
