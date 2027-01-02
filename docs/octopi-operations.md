@@ -29,6 +29,9 @@ verify that path and the backup image location before relying on either.
 | Legacy container | none since 2026-12-28 | Stopped on 2026-12-13, no longer declared; its rootfs is kept at `/var/lib/machines/octopi-buster`. |
 | OctoPrint | `octopi/octoprint/compose.yaml` in [homelab-compose](https://github.com/rmadc/homelab-compose) | Official `octoprint/octoprint:1.11.8`, HTTP port 80, `octoprint-data` volume. |
 | Telegram jobs | `compose.yaml` in a private repository | Three separately built services. |
+| Nexus Audio | `nexus-audio` | HOME, clock and song store. |
+| Gateway, Alloy and Dockhand agent | `homelab-compose` and `homelab-nixos` | HTTPS entry point, Docker log shipping and Dockhand access. |
+| Erika | `Erika` | Watchdog and Telegram containers; see that project's Pi container instructions. |
 
 Docker is enabled at boot. The
 containers use `restart: unless-stopped`; Docker restarts existing containers,
@@ -166,7 +169,7 @@ timelapses excluded. Comparison found all 29 backed-up files in the copied
 Docker data, though some runtime files subsequently changed.
 
 On 2026-11-25 the Docker inventory contained only the six running containers
-listed above, their six images, the five named volumes `TG-hb-status`,
+recorded at that checkpoint, their six images, the five named volumes `TG-hb-status`,
 `TG-mark-as-read`, `TG-moon-clock`, `octoprint-data`, and `portainer-data`,
 and the default and active project networks. The stopped test containers and
 their old volumes and images had been removed. Inspect live state before
