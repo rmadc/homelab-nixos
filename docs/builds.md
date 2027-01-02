@@ -45,7 +45,8 @@ Arm builder, third k3s server and backup server. Watch these:
 - etcd is sensitive to slow disks. Run builds and backups at low CPU and disk
   priority, and keep ordinary pods off her.
 - A backup on her disk is one copy in the same house. Important data needs
-  another elsewhere. No backups exist today.
+  another elsewhere. Vault and the Keycloak and Ascender databases have
+  backups on Garage; these are not a backup of every volume or an off-site copy.
 
 ## Before octopi can be switched by Semaphore
 
